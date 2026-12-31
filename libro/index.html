@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestra historia</title>
+<meta name="claude:search" content="Libro romántico interactivo con fotos y videos de 2026 y un capítulo de 2027 que se abre a medianoche. Páginas color crema que se pasan con botones, flechas o deslizando.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:#4a2234;color:#3b2430;font:16px/1.75 Karla,sans-serif;min-height:100%;padding:12px}
+nav{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+button{font:700 .9rem Karla,sans-serif;border:1px solid #e9c9c4;background:none;color:#f8e9df;padding:9px 18px;border-radius:30px;cursor:pointer}
+button[aria-current=true]{background:#f8e9df;color:#4a2234}
+button:disabled{opacity:.35}
+#libro{max-width:1040px;margin:auto;background:#fbf5e9;border-radius:6px 16px 16px 6px;box-shadow:0 24px 50px #0006;overflow:hidden}
+#pag{display:grid;grid-template-columns:1.15fr 1fr;min-height:74vh;transition:opacity .35s,transform .35s}
+#pag.sale{opacity:0;transform:translateX(-24px)}
+.media{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;border-right:1px solid #e6d8c3;box-shadow:inset -18px 0 24px -20px #0004}
+.media img,.media video{max-width:100%;max-height:68vh;border:10px solid #fff;box-shadow:0 8px 24px #3b243033}
+.media small{font-style:italic}
+.ph{width:100%;aspect-ratio:4/5;max-height:60vh;display:grid;place-items:center;border:1px solid #d9b9b0;outline:10px solid #fff;outline-offset:-22px;background:#f1dcd6;font-size:5rem}
+.texto{padding:40px 36px;align-self:center}
+h1,h2,blockquote{font-family:"Cormorant Garamond",Georgia,serif}
+h2{font-size:2.4rem;line-height:1.1;font-weight:600;color:#8a2f4f;margin-bottom:8px}
+.fecha{font:italic 500 1.3rem "Cormorant Garamond",serif;margin-bottom:18px}
+.texto p.t{font-size:1.08rem}
+#pag.carta{display:block;padding:44px 24px}
+.carta div{max-width:34rem;margin:auto;font:500 1.35rem/1.6 "Cormorant Garamond",serif}
+.carta p{margin-bottom:16px}
+blockquote{font-style:italic;font-size:1.8rem;line-height:1.3;color:#8a2f4f;text-align:center;margin:26px 0}
+.reloj{font:600 clamp(2.6rem,12vw,4rem) "Cormorant Garamond",serif;font-variant-numeric:tabular-nums;color:#8a2f4f}
+footer{text-align:center;color:#f8e9df;padding:12px}
+#llave{border:0;padding:6px 14px;opacity:.45}
+dialog{border:0;border-radius:12px;padding:22px;margin:auto;background:#fbf5e9}
+dialog input{font:16px Karla;padding:8px;width:100%;margin:8px 0}
+dialog button{color:#4a2234;border-color:#4a2234}
+@media(max-width:720px){#pag{grid-template-columns:1fr}.media{border:0;padding:22px}.media img,.media video{max-height:60vh}.texto{padding:12px 24px 36px}}
+@media(prefers-reduced-motion:reduce){#pag{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Capítulos"><button id="c26">2026</button><button id="c27">2027</button></nav>
+<main id="libro"><article id="pag"></article></main>
+<nav style="margin-top:14px"><button id="ant">Página anterior</button><span id="num" style="color:#f8e9df"></span><button id="sig">Siguiente</button></nav>
+<footer><button id="llave" aria-label="Detalle">♡</button></footer>
+<dialog id="dlg"><form method="dialog"><label>¿Palabra secreta?<input id="clave" type="password" autocomplete="off"></label><button value="ok">Entrar</button></form></dialog>
+<script>
+// Cambia aquí tu clave secreta para la vista previa
+const CLAVE="teamo2027";
+// Apertura: 00:00 del 1 de enero de 2027, hora del dispositivo
+const APERTURA=new Date(2027,0,1,0,0,0).getTime();
+
+const img=(s,a)=>`<img src="assets/${s}" alt="${a}">`;
+const vid=(s,extra)=>`<video src="assets/${s}" controls playsinline ${extra}></video>`;
+const p26=[
+ {m:img("31-dic.jpg","Ella la noche del 31 de diciembre"),h:"",f:"31 de diciembre",t:"Aún me acuerdo de esa noche del 31 de diciembre y de lo hermosa que estabas. Empezar el año mirándote —aunque fuera a la distancia— ya me decía que este 2026 iba a ser distinto."},
+ {m:img("cumple.jpg","Fotos de su cumpleaños y el peluche"),h:"El día más importante para mí",f:"12-01-26",t:"Esta es la fecha más importante para mí: tu cumpleaños. Aún recuerdo cuando recibiste el peluche por sorpresa; tu sonrisa y tu cara de alegría no tienen precio. Estar contigo —aunque sea en llamada— y decirte feliz cumpleaños fue lo mejor. Verte feliz es mi mayor motivación."},
+ {m:vid("hamburguesa.mp4",'poster="assets/hamburguesa.jpg" preload="metadata"'),h:"Nuestro día favorito",t:"No tengo un día favorito, tengo muchos. Son esos días en los que estamos solos en llamada, compartiendo nuestra hamburguesa mientras vemos a nuestro youtuber favorito. Cada risa y cada “te quiero” en ese momento son mis favoritos."},
+ {m:img("collage-risas.jpg","Collage de nuestras llamadas"),h:"Las risas",t:"A veces nuestras llamadas se vuelven un poco random y muy divertidas. Cada vez que las recuerdo es inevitable reírme: nosotros haciendo muecas, bailando en llamada o contando anécdotas sin sentido."},
+ {m:vid("beso-video-1.mp4","autoplay muted loop")+"<small>Activa el sonido para escucharlo</small>",h:"Lo que nunca me canso de pedir",t:"Siempre soy feliz cuando me das un beso, cuando me dices “te quiero” o cuando simplemente me sueltas algo lindo. Eso fue lo que más quise en 2026, lo sigo queriendo hoy y lo voy a querer para siempre."},
+ {carta:`<h2>Tú y yo</h2><p>Mi amor:</p><p>Este 2026 tuvo de todo. Hubo días de emociones tan grandes que no me cabían en el pecho, y otros de frustración, de cansancio, de querer tenerte cerca y tener que conformarme con una pantalla.</p><p>Pero cuando pongo todo en la balanza, lo que pesa es esto que pasa entre nosotros. Esa química que no sé explicar y que tampoco quiero que se me pase nunca.</p><blockquote>Mis mejores ratos, sin excepción, siempre son contigo.</blockquote><p>Contigo me río hasta de lo que no tiene gracia. Me encanta nuestra complicidad, esa forma de entendernos con una mirada, aunque llegue con retraso por la señal.</p>`},
+ {carta:`<p>Y sí, también están esos momentos un poquito más intensos de lo normal… los que nos dejan sonriendo solos y que solo tú y yo sabemos.</p><p>Extraño cosas que todavía ni siquiera hemos vivido: tu mano, tu olor, quedarme callado a tu lado sin que haga falta colgar.</p><blockquote>No estuvimos cerca, pero nunca me sentí lejos de ti.</blockquote><p>Siempre fue bonito. Y cuando no fue fácil, salimos adelante juntos. Eso es lo que más orgullo me da de este año: que nos elegimos, una y otra vez.</p><p>Gracias por quedarte. Yo también me quedo.</p>`}
+];
+// Para poner una imagen en una meta: guarda el archivo en assets y escribe su nombre en el 4.º campo
+const p27=[
+ ["💬","Seguir compartiendo","Seguir como siempre: que no se pierda ninguna llamada, ningún mensaje ni esa intensidad tan nuestra. Que cada “te quiero” pese más que la distancia.",""],
+ ["✈️","Nuestro reencuentro","Mi meta este 2027 es visitarte: ojalá dos veces, y si solo puede ser una, que sea larga y sin prisas para disfrutar cada plan.",""],
+ ["🎤","Nuestro primer concierto juntos","Ir a ver a tu cantante favorito. Haré todo lo posible para que cantemos a gritos lado a lado.",""],
+ ["🌅","Un viaje único","Cuando esté contigo en Venezuela, ir a una playa bonita y quedarnos despiertos hasta ver amanecer.",""],
+ ["🍳","Cocinar juntos","El plan perfecto: tú y yo en la cocina, probando recetas, manchándonos y preparando algo solo para los dos.",""],
+ ["🫶","Cuidarte siempre","Que siempre te sientas feliz, escuchada, protegida y muy querida a mi lado. Quiero que nunca dudes de lo que vales ni de cuánto me importas; que en los días buenos celebremos juntos y en los días pesados tengas un refugio seguro en mí, hoy y en cada año que venga.",""]
+].map(([e,h,t,a],i)=>({m:a?img(a,h):`<div class="ph" role="img" aria-label="${h}">${e}</div>`,h,f:"Meta "+(i+1)+" de 2027",t}));
+
+const $=id=>document.getElementById(id);
+let i=0,previa=false;
+const abierto=()=>previa||Date.now()>=APERTURA;
+const paginas=()=>p26.concat(abierto()?p27:[{cerrado:true}]);
+function pintar(){
+ const P=paginas(),p=P[i],el=$("pag");
+ el.className=p.carta||p.cerrado?"carta":"";
+ el.innerHTML=p.carta?`<div>${p.carta}</div>`:p.cerrado?`<div style="text-align:center"><h2>Capítulo 2027</h2><p>Esta parte se abre cuando empiece el año.</p><p class="reloj" id="reloj"></p><p>Espérame aquí, mi amor.</p></div>`:`<div class="media">${p.m}</div><div class="texto">${p.h?`<h2>${p.h}</h2>`:""}${p.f?`<p class="fecha">${p.f}</p>`:""}<p class="t">${p.t}</p></div>`;
+ $("num").textContent=(i+1)+" / "+P.length;
+ $("ant").disabled=!i;$("sig").disabled=i===P.length-1;
+ $("c26").setAttribute("aria-current",i<p26.length);
+ $("c27").setAttribute("aria-current",i>=p26.length);
+ $("c27").textContent=abierto()?"2027":"2027 🔒";
+ reloj();
+}
+function ir(n){
+ n=Math.max(0,Math.min(n,paginas().length-1));
+ if(n===i)return;
+ i=n;$("pag").classList.add("sale");
+ setTimeout(()=>{pintar();scrollTo({top:0,behavior:"smooth"})},300);
+}
+function reloj(){
+ const r=$("reloj");if(!r)return;
+ const s=Math.ceil((APERTURA-Date.now())/1000);
+ if(s<=0){pintar();return}
+ r.textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+}
+setInterval(reloj,1000);
+$("ant").onclick=()=>ir(i-1);$("sig").onclick=()=>ir(i+1);
+$("c26").onclick=()=>ir(0);$("c27").onclick=()=>ir(p26.length);
+addEventListener("keydown",e=>{if($("dlg").open)return;if(e.key==="ArrowRight")ir(i+1);if(e.key==="ArrowLeft")ir(i-1)});
+let x,y;
+$("libro").addEventListener("touchstart",e=>{x=e.target.tagName==="VIDEO"?null:e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+$("libro").addEventListener("touchend",e=>{if(x==null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))ir(i+(dx<0?1:-1))});
+// Vista previa: toca el corazón del pie 5 veces seguidas
+let toques=0,t;
+$("llave").onclick=()=>{clearTimeout(t);t=setTimeout(()=>toques=0,1500);if(++toques===5){toques=0;$("clave").value="";$("dlg").returnValue="";$("dlg").showModal()}};
+$("dlg").onclose=()=>{if($("dlg").returnValue==="ok"&&$("clave").value===CLAVE){previa=true;pintar()}};
+pintar();
+</script>
+</body>
+</html>
